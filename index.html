@@ -3,381 +3,328 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PremiumStore - Produk Digital Premium</title>
+    <title>DigiMart - Toko Produk Digital Premium</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
     <!-- Navbar -->
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
         <div class="container">
-            <a href="#" class="logo">
-                <i class="fas fa-bolt"></i> PremiumStore
-            </a>
+            <a href="#" class="logo">Digi<span>Mart</span></a>
             <ul class="nav-links">
-                <li><a href="#home">Beranda</a></li>
+                <li><a href="#home" class="active">Beranda</a></li>
                 <li><a href="#products">Produk</a></li>
-                <li><a href="#features">Fitur</a></li>
+                <li><a href="#how-it-works">Cara Order</a></li>
                 <li><a href="#testimonials">Testimoni</a></li>
+                <li><a href="#faq">FAQ</a></li>
                 <li><a href="#contact">Kontak</a></li>
             </ul>
-            <div class="nav-actions">
-                <a href="#products" class="btn btn-primary">Beli Sekarang</a>
-                <button class="mobile-menu-btn" id="mobileMenuBtn">
-                    <i class="fas fa-bars"></i>
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <a href="admin.html" class="btn btn-sm btn-outline-primary">Admin</a>
+                <button class="mobile-toggle" id="mobileToggle">
+                    <span></span><span></span><span></span>
                 </button>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+        <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#products">Produk</a></li>
+            <li><a href="#how-it-works">Cara Order</a></li>
+            <li><a href="#testimonials">Testimoni</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Kontak</a></li>
+            <li><a href="admin.html">Admin Panel</a></li>
+        </ul>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag"></i> Keranjang</h3>
+            <button class="cart-close" id="cartClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Keranjang masih kosong</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display:none;">
+            <div class="cart-total">
+                <span>Total:</span>
+                <strong id="cartTotal">Rp 0</strong>
+            </div>
+            <button class="btn btn-primary btn-block" id="checkoutBtn">
+                <i class="fab fa-whatsapp"></i> Checkout via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero -->
     <section class="hero" id="home">
-        <div class="hero-bg-animation"></div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
         <div class="container">
-            <div class="hero-content">
-                <span class="badge">🔥 Promo Spesial Bulan Ini</span>
-                <h1>Produk Digital <span class="gradient-text">Premium</span> dengan Harga Terbaik</h1>
-                <p>Dapatkan akses ke produk-produk premium seperti Kiro AI, Spotify Premium, Netflix, dan masih banyak lagi dengan harga yang sangat terjangkau.</p>
-                <div class="hero-buttons">
-                    <a href="#products" class="btn btn-primary btn-lg">
-                        <i class="fas fa-shopping-cart"></i> Lihat Produk
-                    </a>
-                    <a href="#features" class="btn btn-outline btn-lg">
-                        <i class="fas fa-play-circle"></i> Pelajari Lebih
-                    </a>
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <div class="hero-tag">
+                        <span class="pulse-dot"></span> Promo Aktif - Diskon s/d 80%
+                    </div>
+                    <h1>Langganan <span>Premium</span> Murah & Terpercaya</h1>
+                    <p>Nikmati layanan digital premium favorit kamu dengan harga mulai dari Rp15.000. Proses cepat, garansi full replacement.</p>
+                    <div class="hero-cta">
+                        <a href="#products" class="btn btn-primary btn-lg">
+                            Lihat Katalog <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#how-it-works" class="btn btn-ghost btn-lg">
+                            Cara Kerja
+                        </a>
+                    </div>
+                    <div class="hero-trust">
+                        <div class="trust-avatars">
+                            <img src="https://i.pravatar.cc/40?img=1" alt="">
+                            <img src="https://i.pravatar.cc/40?img=2" alt="">
+                            <img src="https://i.pravatar.cc/40?img=3" alt="">
+                            <img src="https://i.pravatar.cc/40?img=4" alt="">
+                            <span>+10K</span>
+                        </div>
+                        <div class="trust-text">
+                            <strong>4.9/5</strong> dari 10.000+ pelanggan
+                        </div>
+                    </div>
                 </div>
-                <div class="hero-stats">
-                    <div class="stat">
-                        <span class="stat-number">10K+</span>
-                        <span class="stat-label">Pelanggan Puas</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">50+</span>
-                        <span class="stat-label">Produk Tersedia</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">24/7</span>
-                        <span class="stat-label">Support</span>
+                <div class="hero-visual">
+                    <div class="floating-cards">
+                        <div class="float-card card-1">
+                            <i class="fab fa-spotify"></i>
+                            <span>Spotify</span>
+                        </div>
+                        <div class="float-card card-2">
+                            <i class="fas fa-robot"></i>
+                            <span>AI Pro</span>
+                        </div>
+                        <div class="float-card card-3">
+                            <i class="fas fa-film"></i>
+                            <span>Netflix</span>
+                        </div>
+                        <div class="float-card card-4">
+                            <i class="fab fa-youtube"></i>
+                            <span>YouTube</span>
+                        </div>
+                        <div class="float-card card-5">
+                            <i class="fas fa-palette"></i>
+                            <span>Canva</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Products Section -->
+    <!-- Marquee Brands -->
+    <section class="brands-marquee">
+        <div class="marquee-track">
+            <div class="marquee-content">
+                <span><i class="fab fa-spotify"></i> Spotify</span>
+                <span><i class="fas fa-robot"></i> Kiro AI</span>
+                <span><i class="fas fa-film"></i> Netflix</span>
+                <span><i class="fab fa-youtube"></i> YouTube</span>
+                <span><i class="fas fa-palette"></i> Canva</span>
+                <span><i class="fas fa-brain"></i> ChatGPT</span>
+                <span><i class="fab fa-figma"></i> Figma</span>
+                <span><i class="fas fa-cloud"></i> iCloud</span>
+                <span><i class="fab fa-spotify"></i> Spotify</span>
+                <span><i class="fas fa-robot"></i> Kiro AI</span>
+                <span><i class="fas fa-film"></i> Netflix</span>
+                <span><i class="fab fa-youtube"></i> YouTube</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
     <section class="products" id="products">
         <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Produk Kami</span>
-                <h2>Pilih Produk Premium <span class="gradient-text">Favoritmu</span></h2>
-                <p>Semua produk original dengan garansi penuh. Aktivasi instan setelah pembayaran.</p>
+            <div class="section-top">
+                <div class="section-label">Katalog Produk</div>
+                <h2>Pilih Langganan <span>Favoritmu</span></h2>
+                <p>Semua akun bergaransi full replacement. Proses instan setelah pembayaran.</p>
             </div>
-            <div class="products-grid">
-                <!-- Product 1: Kiro AI -->
-                <div class="product-card featured">
-                    <div class="product-badge">Best Seller</div>
-                    <div class="product-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
-                        <i class="fas fa-robot"></i>
-                    </div>
-                    <h3>Kiro AI Pro</h3>
-                    <p class="product-desc">AI Assistant premium untuk produktivitas coding dan development tanpa batas.</p>
-                    <div class="product-features">
-                        <span><i class="fas fa-check"></i> Akses Unlimited</span>
-                        <span><i class="fas fa-check"></i> Semua Model AI</span>
-                        <span><i class="fas fa-check"></i> Priority Support</span>
-                    </div>
-                    <div class="product-pricing">
-                        <span class="price-old">Rp 500.000</span>
-                        <span class="price-current">Rp 99.000</span>
-                        <span class="price-period">/bulan</span>
-                    </div>
-                    <a href="#" class="btn btn-primary btn-block">
-                        <i class="fas fa-shopping-cart"></i> Beli Sekarang
-                    </a>
-                </div>
-
-                <!-- Product 2: Spotify -->
-                <div class="product-card">
-                    <div class="product-icon" style="background: linear-gradient(135deg, #1DB954, #191414);">
-                        <i class="fab fa-spotify"></i>
-                    </div>
-                    <h3>Spotify Premium</h3>
-                    <p class="product-desc">Dengarkan jutaan lagu tanpa iklan, download offline, dan kualitas audio terbaik.</p>
-                    <div class="product-features">
-                        <span><i class="fas fa-check"></i> Tanpa Iklan</span>
-                        <span><i class="fas fa-check"></i> Download Offline</span>
-                        <span><i class="fas fa-check"></i> Audio HiFi</span>
-                    </div>
-                    <div class="product-pricing">
-                        <span class="price-old">Rp 149.000</span>
-                        <span class="price-current">Rp 25.000</span>
-                        <span class="price-period">/bulan</span>
-                    </div>
-                    <a href="#" class="btn btn-primary btn-block">
-                        <i class="fas fa-shopping-cart"></i> Beli Sekarang
-                    </a>
-                </div>
-
-                <!-- Product 3: Netflix -->
-                <div class="product-card">
-                    <div class="product-icon" style="background: linear-gradient(135deg, #E50914, #831010);">
-                        <i class="fas fa-film"></i>
-                    </div>
-                    <h3>Netflix Premium</h3>
-                    <p class="product-desc">Streaming film dan serial TV tanpa batas dengan kualitas 4K Ultra HD.</p>
-                    <div class="product-features">
-                        <span><i class="fas fa-check"></i> 4K Ultra HD</span>
-                        <span><i class="fas fa-check"></i> 4 Perangkat</span>
-                        <span><i class="fas fa-check"></i> Download</span>
-                    </div>
-                    <div class="product-pricing">
-                        <span class="price-old">Rp 186.000</span>
-                        <span class="price-current">Rp 45.000</span>
-                        <span class="price-period">/bulan</span>
-                    </div>
-                    <a href="#" class="btn btn-primary btn-block">
-                        <i class="fas fa-shopping-cart"></i> Beli Sekarang
-                    </a>
-                </div>
-
-                <!-- Product 4: ChatGPT Plus -->
-                <div class="product-card">
-                    <div class="product-icon" style="background: linear-gradient(135deg, #10a37f, #1a7f64);">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <h3>ChatGPT Plus</h3>
-                    <p class="product-desc">Akses GPT-4o dan semua fitur premium ChatGPT untuk kebutuhan AI kamu.</p>
-                    <div class="product-features">
-                        <span><i class="fas fa-check"></i> GPT-4o Access</span>
-                        <span><i class="fas fa-check"></i> DALL-E 3</span>
-                        <span><i class="fas fa-check"></i> Priority Access</span>
-                    </div>
-                    <div class="product-pricing">
-                        <span class="price-old">Rp 320.000</span>
-                        <span class="price-current">Rp 75.000</span>
-                        <span class="price-period">/bulan</span>
-                    </div>
-                    <a href="#" class="btn btn-primary btn-block">
-                        <i class="fas fa-shopping-cart"></i> Beli Sekarang
-                    </a>
-                </div>
-
-                <!-- Product 5: Canva Pro -->
-                <div class="product-card">
-                    <div class="product-icon" style="background: linear-gradient(135deg, #7B2FF7, #00C4CC);">
-                        <i class="fas fa-palette"></i>
-                    </div>
-                    <h3>Canva Pro</h3>
-                    <p class="product-desc">Desain profesional dengan jutaan template, foto, dan elemen premium.</p>
-                    <div class="product-features">
-                        <span><i class="fas fa-check"></i> 100M+ Template</span>
-                        <span><i class="fas fa-check"></i> Brand Kit</span>
-                        <span><i class="fas fa-check"></i> Magic Resize</span>
-                    </div>
-                    <div class="product-pricing">
-                        <span class="price-old">Rp 200.000</span>
-                        <span class="price-current">Rp 35.000</span>
-                        <span class="price-period">/bulan</span>
-                    </div>
-                    <a href="#" class="btn btn-primary btn-block">
-                        <i class="fas fa-shopping-cart"></i> Beli Sekarang
-                    </a>
-                </div>
-
-                <!-- Product 6: YouTube Premium -->
-                <div class="product-card">
-                    <div class="product-icon" style="background: linear-gradient(135deg, #FF0000, #CC0000);">
-                        <i class="fab fa-youtube"></i>
-                    </div>
-                    <h3>YouTube Premium</h3>
-                    <p class="product-desc">Tonton video tanpa iklan, putar di background, dan akses YouTube Music.</p>
-                    <div class="product-features">
-                        <span><i class="fas fa-check"></i> Tanpa Iklan</span>
-                        <span><i class="fas fa-check"></i> Background Play</span>
-                        <span><i class="fas fa-check"></i> YouTube Music</span>
-                    </div>
-                    <div class="product-pricing">
-                        <span class="price-old">Rp 109.000</span>
-                        <span class="price-current">Rp 20.000</span>
-                        <span class="price-period">/bulan</span>
-                    </div>
-                    <a href="#" class="btn btn-primary btn-block">
-                        <i class="fas fa-shopping-cart"></i> Beli Sekarang
-                    </a>
-                </div>
+            <!-- Filter -->
+            <div class="product-filters">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="streaming">Streaming</button>
+                <button class="filter-btn" data-filter="ai">AI Tools</button>
+                <button class="filter-btn" data-filter="design">Design</button>
+                <button class="filter-btn" data-filter="music">Musik</button>
+            </div>
+            <!-- Product Grid -->
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be rendered by JS -->
             </div>
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="features" id="features">
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
         <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Kenapa Kami?</span>
-                <h2>Keunggulan <span class="gradient-text">PremiumStore</span></h2>
-                <p>Kami memberikan layanan terbaik dengan jaminan kepuasan pelanggan.</p>
+            <div class="section-top">
+                <div class="section-label">Cara Order</div>
+                <h2>Semudah <span>1-2-3</span></h2>
+                <p>Proses pemesanan yang simpel dan cepat tanpa ribet.</p>
             </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <h3>100% Aman & Legal</h3>
-                    <p>Semua produk kami dijamin original dan legal. Privasi data Anda terjaga.</p>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon"><i class="fas fa-hand-pointer"></i></div>
+                    <h3>Pilih Produk</h3>
+                    <p>Pilih layanan premium yang kamu inginkan dari katalog kami.</p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-bolt"></i>
-                    </div>
-                    <h3>Aktivasi Instan</h3>
-                    <p>Setelah pembayaran dikonfirmasi, akun Anda langsung aktif dalam hitungan menit.</p>
+                <div class="step-connector"><i class="fas fa-chevron-right"></i></div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon"><i class="fas fa-wallet"></i></div>
+                    <h3>Bayar</h3>
+                    <p>Transfer via e-wallet atau bank. Konfirmasi otomatis.</p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-headset"></i>
-                    </div>
-                    <h3>Support 24/7</h3>
-                    <p>Tim support kami siap membantu Anda kapan saja melalui WhatsApp dan Live Chat.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-redo"></i>
-                    </div>
-                    <h3>Garansi Full</h3>
-                    <p>Jika ada masalah, kami ganti dengan akun baru tanpa biaya tambahan.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-tags"></i>
-                    </div>
-                    <h3>Harga Termurah</h3>
-                    <p>Harga paling kompetitif di pasaran dengan kualitas terjamin.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <h3>Trusted Seller</h3>
-                    <p>Dipercaya oleh lebih dari 10.000+ pelanggan di seluruh Indonesia.</p>
+                <div class="step-connector"><i class="fas fa-chevron-right"></i></div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+                    <h3>Terima Akun</h3>
+                    <p>Akun dikirim via WhatsApp/Email dalam 1-5 menit.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Testimonials Section -->
+    <!-- Stats -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value" data-target="12500">0</div>
+                    <div class="stat-label">Pelanggan</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" data-target="98">0</div>
+                    <div class="stat-label">% Rating Positif</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" data-target="50">0</div>
+                    <div class="stat-label">Produk Digital</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" data-target="3">0</div>
+                    <div class="stat-label">Tahun Beroperasi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
     <section class="testimonials" id="testimonials">
         <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Testimoni</span>
-                <h2>Apa Kata <span class="gradient-text">Pelanggan Kami</span></h2>
-                <p>Ribuan pelanggan puas dengan layanan kami.</p>
+            <div class="section-top">
+                <div class="section-label">Testimoni</div>
+                <h2>Kata Mereka <span>Tentang Kami</span></h2>
+                <p>Review jujur dari pelanggan setia DigiMart.</p>
             </div>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p>"Beli Spotify Premium di sini murah banget! Aktivasi cepat dan lancar. Recommended!"</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">AR</div>
-                        <div>
-                            <strong>Andi Rahmawan</strong>
-                            <span>Spotify Premium</span>
-                        </div>
-                    </div>
+            <div class="testimonial-slider" id="testimonialSlider">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <!-- Rendered by JS -->
                 </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p>"Kiro AI Pro nya sangat membantu pekerjaan saya sebagai developer. Worth it banget!"</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">SP</div>
-                        <div>
-                            <strong>Sari Putri</strong>
-                            <span>Kiro AI Pro</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p>"Sudah langganan Netflix Premium 6 bulan, tidak pernah ada masalah. Pelayanan top!"</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">BW</div>
-                        <div>
-                            <strong>Budi Wijaya</strong>
-                            <span>Netflix Premium</span>
-                        </div>
-                    </div>
+                <div class="slider-controls">
+                    <button class="slider-btn" id="prevTestimonial"><i class="fas fa-arrow-left"></i></button>
+                    <button class="slider-btn" id="nextTestimonial"><i class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="cta">
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
         <div class="container">
-            <div class="cta-content">
-                <h2>Siap Menikmati Produk Premium?</h2>
-                <p>Bergabung dengan 10.000+ pelanggan puas kami sekarang juga. Promo terbatas!</p>
-                <a href="#products" class="btn btn-white btn-lg">
-                    <i class="fas fa-rocket"></i> Mulai Belanja
+            <div class="section-top">
+                <div class="section-label">FAQ</div>
+                <h2>Pertanyaan <span>Umum</span></h2>
+            </div>
+            <div class="faq-list" id="faqList">
+                <!-- Rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <div class="cta-content">
+                    <h2>Mau dapat update promo terbaru?</h2>
+                    <p>Join channel Telegram kami dan dapatkan diskon eksklusif setiap minggu.</p>
+                </div>
+                <a href="#" class="btn btn-white btn-lg">
+                    <i class="fab fa-telegram"></i> Join Channel
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Contact -->
     <section class="contact" id="contact">
         <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Hubungi Kami</span>
-                <h2>Ada <span class="gradient-text">Pertanyaan?</span></h2>
-                <p>Jangan ragu untuk menghubungi kami melalui channel berikut.</p>
+            <div class="section-top">
+                <div class="section-label">Kontak</div>
+                <h2>Hubungi <span>Kami</span></h2>
+                <p>Fast response setiap hari dari jam 08.00 - 23.00 WIB.</p>
             </div>
             <div class="contact-grid">
-                <a href="#" class="contact-card">
-                    <div class="contact-icon whatsapp">
-                        <i class="fab fa-whatsapp"></i>
+                <a href="#" class="contact-item">
+                    <div class="contact-icon wa"><i class="fab fa-whatsapp"></i></div>
+                    <div class="contact-info">
+                        <h4>WhatsApp</h4>
+                        <p>+62 812-3456-7890</p>
                     </div>
-                    <h3>WhatsApp</h3>
-                    <p>+62 812-3456-7890</p>
                 </a>
-                <a href="#" class="contact-card">
-                    <div class="contact-icon telegram">
-                        <i class="fab fa-telegram"></i>
+                <a href="#" class="contact-item">
+                    <div class="contact-icon tg"><i class="fab fa-telegram"></i></div>
+                    <div class="contact-info">
+                        <h4>Telegram</h4>
+                        <p>@digimart_id</p>
                     </div>
-                    <h3>Telegram</h3>
-                    <p>@PremiumStore</p>
                 </a>
-                <a href="#" class="contact-card">
-                    <div class="contact-icon instagram">
-                        <i class="fab fa-instagram"></i>
+                <a href="#" class="contact-item">
+                    <div class="contact-icon ig"><i class="fab fa-instagram"></i></div>
+                    <div class="contact-info">
+                        <h4>Instagram</h4>
+                        <p>@digimart.id</p>
                     </div>
-                    <h3>Instagram</h3>
-                    <p>@premiumstore.id</p>
                 </a>
-                <a href="#" class="contact-card">
-                    <div class="contact-icon email">
-                        <i class="fas fa-envelope"></i>
+                <a href="#" class="contact-item">
+                    <div class="contact-icon em"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-info">
+                        <h4>Email</h4>
+                        <p>halo@digimart.id</p>
                     </div>
-                    <h3>Email</h3>
-                    <p>support@premiumstore.id</p>
                 </a>
             </div>
         </div>
@@ -386,77 +333,59 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <a href="#" class="logo">
-                        <i class="fas fa-bolt"></i> PremiumStore
-                    </a>
-                    <p>Toko produk digital premium terpercaya di Indonesia. Menyediakan berbagai layanan digital dengan harga terjangkau.</p>
-                    <div class="footer-social">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo">Digi<span>Mart</span></a>
+                    <p>Toko langganan digital premium terpercaya sejak 2023. Melayani ribuan pelanggan di seluruh Indonesia.</p>
+                    <div class="social-links">
                         <a href="#"><i class="fab fa-instagram"></i></a>
                         <a href="#"><i class="fab fa-whatsapp"></i></a>
                         <a href="#"><i class="fab fa-telegram"></i></a>
                         <a href="#"><i class="fab fa-tiktok"></i></a>
                     </div>
                 </div>
-                <div class="footer-links">
+                <div class="footer-col">
                     <h4>Produk</h4>
                     <ul>
-                        <li><a href="#">Kiro AI Pro</a></li>
                         <li><a href="#">Spotify Premium</a></li>
                         <li><a href="#">Netflix Premium</a></li>
-                        <li><a href="#">ChatGPT Plus</a></li>
+                        <li><a href="#">YouTube Premium</a></li>
+                        <li><a href="#">Kiro AI Pro</a></li>
                         <li><a href="#">Canva Pro</a></li>
                     </ul>
                 </div>
-                <div class="footer-links">
-                    <h4>Informasi</h4>
+                <div class="footer-col">
+                    <h4>Bantuan</h4>
                     <ul>
-                        <li><a href="#">Cara Pemesanan</a></li>
-                        <li><a href="#">Metode Pembayaran</a></li>
+                        <li><a href="#">Cara Order</a></li>
                         <li><a href="#">FAQ</a></li>
                         <li><a href="#">Syarat & Ketentuan</a></li>
                         <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a href="#">Klaim Garansi</a></li>
                     </ul>
                 </div>
-                <div class="footer-links">
+                <div class="footer-col">
                     <h4>Pembayaran</h4>
-                    <div class="payment-methods">
-                        <span class="payment-badge">Dana</span>
-                        <span class="payment-badge">OVO</span>
-                        <span class="payment-badge">GoPay</span>
-                        <span class="payment-badge">BCA</span>
-                        <span class="payment-badge">BRI</span>
-                        <span class="payment-badge">Mandiri</span>
+                    <div class="payment-list">
+                        <span>Dana</span>
+                        <span>OVO</span>
+                        <span>GoPay</span>
+                        <span>ShopeePay</span>
+                        <span>BCA</span>
+                        <span>BRI</span>
+                        <span>Mandiri</span>
+                        <span>BNI</span>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 PremiumStore. All rights reserved.</p>
+                <p>&copy; 2026 DigiMart. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-menu-header">
-            <a href="#" class="logo">
-                <i class="fas fa-bolt"></i> PremiumStore
-            </a>
-            <button class="mobile-menu-close" id="mobileMenuClose">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-        <ul class="mobile-nav-links">
-            <li><a href="#home">Beranda</a></li>
-            <li><a href="#products">Produk</a></li>
-            <li><a href="#features">Fitur</a></li>
-            <li><a href="#testimonials">Testimoni</a></li>
-            <li><a href="#contact">Kontak</a></li>
-        </ul>
-        <a href="#products" class="btn btn-primary btn-block">Beli Sekarang</a>
-    </div>
-    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
 
     <script src="script.js"></script>
 </body>
